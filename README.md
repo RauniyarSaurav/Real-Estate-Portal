@@ -37,8 +37,8 @@ Built with **Python (Flask)**, **SQLite** and plain **HTML / CSS / JavaScript** 
 
 ```bash
 # 1. Clone
-git clone https://github.com/<your-username>/real-estate-portal.git
-cd real-estate-portal
+git clone https://github.com/RauniyarSaurav/Real-Estate-Portal.git
+cd Real-Estate-Portal
 
 # 2. (Optional but recommended) virtual environment
 python -m venv venv
