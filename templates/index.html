@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Buy, Sell &amp; Rent Properties{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>Find a place you'll love to call home</h1>
+    <p>Browse verified apartments, villas, plots and commercial spaces across India.</p>
+    <form class="search-bar" action="{{ url_for('properties') }}" method="get">
+      <select name="listing_type" aria-label="Buy or rent">
+        <option value="">Buy / Rent</option>
+        <option value="sale">Buy</option>
+        <option value="rent">Rent</option>
+      </select>
+      <input type="text" name="q" placeholder="Search city, locality or property name" aria-label="Search">
+      <select name="property_type" aria-label="Property type">
+        <option value="">All types</option>
+        {% for t in PROPERTY_TYPES %}<option value="{{ t }}">{{ t|capitalize }}</option>{% endfor %}
+      </select>
+      <button class="btn btn-accent" type="submit">Search</button>
+    </form>
+    <div class="hero-stats">
+      <div><strong>{{ stats.properties }}</strong><span>Active listings</span></div>
+      <div><strong>{{ stats.cities }}</strong><span>Cities</span></div>
+      <div><strong>{{ stats.users }}</strong><span>Registered users</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head"><h2>Popular cities</h2></div>
+  <div class="city-row">
+    {% for c in cities %}
+      <a class="city-chip" href="{{ url_for('properties', city=c['city']) }}">{{ c['city'] }} <span>{{ c['n'] }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if featured %}
+<section class="container section">
+  <div class="section-head"><h2>Featured properties</h2><a href="{{ url_for('properties') }}">View all →</a></div>
+  <div class="grid">{% for p in featured %}{% include "_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+
+<section class="container section">
+  <div class="section-head"><h2>Latest listings</h2><a href="{{ url_for('properties') }}">View all →</a></div>
+  <div class="grid">{% for p in latest %}{% include "_card.html" %}{% endfor %}</div>
+</section>
+{% endblock %}

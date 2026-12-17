@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block admin %}
+<div class="section-head"><h1>Dashboard</h1><a class="btn btn-accent btn-sm" href="{{ url_for('admin_property_form') }}">+ Add property</a></div>
+
+<div class="stat-grid">
+  <div class="stat"><span>Total properties</span><strong>{{ stats.properties }}</strong><small>{{ stats.active }} active</small></div>
+  <div class="stat"><span>Registered users</span><strong>{{ stats.users }}</strong></div>
+  <div class="stat"><span>Inquiries</span><strong>{{ stats.inquiries }}</strong><small>{{ stats.new_inquiries }} unread</small></div>
+  <div class="stat"><span>Favourites saved</span><strong>{{ stats.favourites }}</strong></div>
+</div>
+
+<div class="two-col">
+  <div class="panel">
+    <h3>Recent inquiries</h3>
+    {% if recent %}
+    <ul class="list">
+      {% for i in recent %}
+      <li><div><strong>{{ i['name'] }}</strong> on <a href="{{ url_for('property_detail', pid=i['property_id']) }}">{{ i['title'] }}</a>
+        <div class="muted small">{{ i['message']|truncate(80) }}</div></div>
+        {% if i['status'] == 'new' %}<span class="pill-new">New</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    <a href="{{ url_for('admin_inquiries') }}">View all inquiries →</a>
+    {% else %}<p class="muted">No inquiries yet.</p>{% endif %}
+  </div>
+  <div class="panel">
+    <h3>Most favourited</h3>
+    {% if top_fav %}
+    <ul class="list">{% for t in top_fav %}
+      <li><div><a href="{{ url_for('property_detail', pid=t['id']) }}">{{ t['title'] }}</a><div class="muted small">{{ t['city'] }}</div></div><strong>♥ {{ t['n'] }}</strong></li>
+    {% endfor %}</ul>
+    {% else %}<p class="muted">No favourites yet.</p>{% endif %}
+    <h3 class="mt">Listings by city</h3>
+    <ul class="list">{% for c in by_city %}<li><span>{{ c['city'] }}</span><strong>{{ c['n'] }}</strong></li>{% endfor %}</ul>
+  </div>
+</div>
+{% endblock %}

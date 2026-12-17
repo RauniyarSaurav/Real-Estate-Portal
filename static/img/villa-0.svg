@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe8ff"/><stop offset="1" stop-color="#f6e7c8"/></linearGradient></defs>
+<rect width="800" height="520" fill="url(#sky)"/>
+<circle cx="680" cy="90" r="42" fill="#e0a030" opacity=".85"/>
+<ellipse cx="150" cy="95" rx="70" ry="20" fill="#fff" opacity=".7"/><ellipse cx="210" cy="82" rx="50" ry="16" fill="#fff" opacity=".7"/>
+<rect y="440" width="800" height="80" fill="#6aa56a"/>
+<rect x="170" y="310" width="460" height="130" fill="#fff8ee"/><rect x="250" y="200" width="300" height="110" fill="#fffdf8"/><rect x="150" y="296" width="500" height="18" fill="#1f4e79"/><rect x="230" y="186" width="340" height="18" fill="#1f4e79"/><rect x="290" y="226" width="80" height="60" fill="#cfe8ff" stroke="#1f4e79" stroke-width="4"/><rect x="430" y="226" width="80" height="60" fill="#cfe8ff" stroke="#1f4e79" stroke-width="4"/><rect x="200" y="345" width="90" height="70" fill="#cfe8ff" stroke="#1f4e79" stroke-width="4"/><rect x="510" y="345" width="90" height="70" fill="#cfe8ff" stroke="#1f4e79" stroke-width="4"/><rect x="365" y="350" width="70" height="90" rx="3" fill="#e0a030"/><rect x="700" y="380" width="14" height="60" fill="#6b4b2a"/><circle cx="707" cy="350" r="52" fill="#6aa56a" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>
+</svg>

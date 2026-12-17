@@ -1,0 +1,19 @@
+<article class="card">
+  <a class="card-img" href="{{ url_for('property_detail', pid=p['id']) }}">
+    <img src="{{ prop_img(p) }}" alt="{{ p['title'] }}" loading="lazy">
+    <span class="tag tag-{{ p['listing_type'] }}">For {{ p['listing_type']|capitalize }}</span>
+    {% if p['featured'] %}<span class="tag tag-featured">★ Featured</span>{% endif %}
+  </a>
+  <button type="button" class="fav {{ 'on' if p['id'] in fav_ids }}" data-fav="{{ p['id'] }}" aria-label="Add to favourites" title="Favourite">♥</button>
+  <div class="card-body">
+    <div class="price">{{ p['price']|inr }}{% if p['listing_type'] == 'rent' %}<small>/month</small>{% endif %}</div>
+    <h3><a href="{{ url_for('property_detail', pid=p['id']) }}">{{ p['title'] }}</a></h3>
+    <p class="loc">📍 {{ p['locality'] or p['city'] }}{% if p['locality'] %}, {{ p['city'] }}{% endif %}</p>
+    <ul class="facts">
+      {% if p['bedrooms'] %}<li>🛏 {{ p['bedrooms'] }} Beds</li>{% endif %}
+      {% if p['bathrooms'] %}<li>🚿 {{ p['bathrooms'] }} Baths</li>{% endif %}
+      <li>📐 {{ '{:,}'.format(p['area_sqft']) }} sqft</li>
+      <li class="cap">{{ p['property_type'] }}</li>
+    </ul>
+  </div>
+</article>

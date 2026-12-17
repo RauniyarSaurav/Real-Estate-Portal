@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container admin">
+  <aside class="admin-nav">
+    <h4>Admin Panel</h4>
+    <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if request.endpoint == 'admin_dashboard' }}">📊 Dashboard</a>
+    <a href="{{ url_for('admin_properties') }}" class="{{ 'active' if request.endpoint in ('admin_properties', 'admin_property_form') }}">🏠 Properties</a>
+    <a href="{{ url_for('admin_inquiries') }}" class="{{ 'active' if request.endpoint == 'admin_inquiries' }}">✉️ Inquiries</a>
+    <a href="{{ url_for('admin_users') }}" class="{{ 'active' if request.endpoint == 'admin_users' }}">👥 Users</a>
+  </aside>
+  <section class="admin-body">{% block admin %}{% endblock %}</section>
+</div>
+{% endblock %}

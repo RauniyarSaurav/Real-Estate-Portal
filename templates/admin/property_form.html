@@ -1,0 +1,66 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if editing else 'Add' }} property{% endblock %}
+{% block admin %}
+<div class="section-head"><h1>{{ 'Edit property' if editing else 'Add new property' }}</h1>
+  <a class="btn btn-ghost btn-sm" href="{{ url_for('admin_properties') }}">← Back</a></div>
+
+<form method="post" enctype="multipart/form-data" class="panel form-grid">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <label class="span2">Title *<input name="title" required minlength="5" value="{{ p.get('title', '') }}" placeholder="e.g. 3 BHK Apartment in Bandra"></label>
+
+  <label>Listing type *
+    <select name="listing_type" required>
+      {% for t in LISTING_TYPES %}<option value="{{ t }}" {{ 'selected' if p.get('listing_type') == t }}>{{ 'Sale' if t == 'sale' else 'Rent (per month)' }}</option>{% endfor %}
+    </select></label>
+  <label>Property type *
+    <select name="property_type" required>
+      {% for t in PROPERTY_TYPES %}<option value="{{ t }}" {{ 'selected' if p.get('property_type') == t }}>{{ t|capitalize }}</option>{% endfor %}
+    </select></label>
+
+  <label>Price (₹) *<input type="number" min="1" name="price" required value="{{ p.get('price', '') }}"></label>
+  <label>Furnishing
+    <select name="furnishing">{% for t in FURNISHING %}<option value="{{ t }}" {{ 'selected' if p.get('furnishing') == t }}>{{ t|capitalize }}</option>{% endfor %}</select></label>
+
+  <label>City *<input name="city" required value="{{ p.get('city', '') }}"></label>
+  <label>Locality<input name="locality" value="{{ p.get('locality', '') or '' }}"></label>
+  <label class="span2">Full address<input name="address" value="{{ p.get('address', '') or '' }}"></label>
+
+  <label>Bedrooms<input type="number" min="0" name="bedrooms" value="{{ p.get('bedrooms', 0) }}"></label>
+  <label>Bathrooms<input type="number" min="0" name="bathrooms" value="{{ p.get('bathrooms', 0) }}"></label>
+  <label>Area (sq ft)<input type="number" min="0" name="area_sqft" value="{{ p.get('area_sqft', 0) }}"></label>
+  <label>Status
+    <select name="status">
+      <option value="active" {{ 'selected' if p.get('status', 'active') == 'active' }}>Active</option>
+      <option value="closed" {{ 'selected' if p.get('status') == 'closed' }}>Closed (sold / rented)</option>
+    </select></label>
+
+  <label class="span2">Description<textarea name="description" rows="4">{{ p.get('description', '') or '' }}</textarea></label>
+
+  <fieldset class="span2"><legend>Owner details *</legend>
+    <div class="form-grid inner">
+      <label>Name<input name="owner_name" required value="{{ p.get('owner_name', '') }}"></label>
+      <label>Phone<input name="owner_phone" required inputmode="tel" value="{{ p.get('owner_phone', '') }}"></label>
+      <label class="span2">Email<input type="email" name="owner_email" value="{{ p.get('owner_email', '') or '' }}"></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="span2"><legend>Photo</legend>
+    <div class="photo-row">
+      <img id="img-preview" src="{{ prop_img(p) if p.get('id') or p.get('image') else url_for('static', filename='img/house-0.svg') }}" alt="Preview">
+      <div class="stack">
+        <label>Upload image (PNG / JPG / WEBP, max 5 MB)<input type="file" name="image" id="image-input" accept="image/png,image/jpeg,image/webp"></label>
+        <label>…or paste an image URL<input name="image_url" placeholder="https://…"></label>
+        <p class="muted small">Leave both empty to keep the current photo (or use a generated illustration).</p>
+      </div>
+    </div>
+  </fieldset>
+
+  <label class="check span2"><input type="checkbox" name="featured" value="1" {{ 'checked' if p.get('featured') }}> Show as featured property on the home page</label>
+
+  <div class="span2 form-actions">
+    <button class="btn btn-primary" type="submit">{{ 'Save changes' if editing else 'Add property' }}</button>
+    <a class="btn btn-ghost" href="{{ url_for('admin_properties') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

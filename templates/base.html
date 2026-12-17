@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}Find your dream property{% endblock %} · EstateHub</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">E</span>EstateHub</a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
+    <nav class="nav-links">
+      <a href="{{ url_for('properties') }}">All Properties</a>
+      <a href="{{ url_for('properties', listing_type='sale') }}">Buy</a>
+      <a href="{{ url_for('properties', listing_type='rent') }}">Rent</a>
+      {% if current_user %}
+        <a href="{{ url_for('favourites') }}">♥ Favourites <span class="badge" id="fav-count">{{ fav_count }}</span></a>
+        {% if current_user['is_admin'] %}<a href="{{ url_for('admin_dashboard') }}" class="pill">Admin Panel</a>{% endif %}
+        <span class="nav-user">Hi, {{ current_user['name'].split()[0] }}</span>
+        <form method="post" action="{{ url_for('logout') }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-ghost btn-sm" type="submit">Logout</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-accent btn-sm">Sign up</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="container flashes">
+    {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}<button type="button" class="flash-x" aria-label="Dismiss">×</button></div>{% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div><strong>EstateHub</strong><br><span class="muted">Real Estate Portal · College project</span></div>
+    <div class="muted">Built with Flask &amp; SQLite</div>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

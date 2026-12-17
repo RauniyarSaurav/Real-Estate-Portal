@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Properties{% endblock %}
+{% block content %}
+<div class="container page-head">
+  <h1>Properties <span class="muted count">({{ total }} found)</span></h1>
+</div>
+<div class="container layout">
+  <aside class="filters">
+    <form method="get" action="{{ url_for('properties') }}" id="filter-form">
+      <h3>Filters</h3>
+      <label>Search
+        <input type="text" name="q" value="{{ f.get('q', '') }}" placeholder="City, locality, name">
+      </label>
+      <label>City
+        <select name="city">
+          <option value="">All cities</option>
+          {% for c in cities %}<option value="{{ c }}" {{ 'selected' if f.get('city')|lower == c|lower }}>{{ c }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Buy / Rent
+        <select name="listing_type">
+          <option value="">Any</option>
+          {% for t in LISTING_TYPES %}<option value="{{ t }}" {{ 'selected' if f.get('listing_type') == t }}>{{ 'Buy' if t == 'sale' else 'Rent' }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Property type
+        <select name="property_type">
+          <option value="">Any</option>
+          {% for t in PROPERTY_TYPES %}<option value="{{ t }}" {{ 'selected' if f.get('property_type') == t }}>{{ t|capitalize }}</option>{% endfor %}
+        </select>
+      </label>
+      <div class="two">
+        <label>Min price (₹)<input type="number" min="0" name="min_price" value="{{ f.get('min_price', '') }}" placeholder="0"></label>
+        <label>Max price (₹)<input type="number" min="0" name="max_price" value="{{ f.get('max_price', '') }}" placeholder="Any"></label>
+      </div>
+      <label>Bedrooms
+        <select name="bedrooms">
+          <option value="">Any</option>
+          {% for n in [1, 2, 3, 4, 5] %}<option value="{{ n }}" {{ 'selected' if f.get('bedrooms') == n|string }}>{{ n }}{{ '+' if n > 1 }} BHK</option>{% endfor %}
+        </select>
+      </label>
+      <label>Furnishing
+        <select name="furnishing">
+          <option value="">Any</option>
+          {% for t in FURNISHING %}<option value="{{ t }}" {{ 'selected' if f.get('furnishing') == t }}>{{ t|capitalize }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Sort by
+        <select name="sort">
+          {% for k, label in [('newest', 'Newest first'), ('price_low', 'Price: low to high'), ('price_high', 'Price: high to low'), ('area', 'Largest area')] %}
+          <option value="{{ k }}" {{ 'selected' if f.get('sort', 'newest') == k }}>{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <button class="btn btn-primary block" type="submit">Apply filters</button>
+      <a class="btn btn-ghost block" href="{{ url_for('properties') }}">Reset</a>
+    </form>
+  </aside>
+
+  <section class="results">
+    {% if items %}
+      <div class="grid grid-2">{% for p in items %}{% include "_card.html" %}{% endfor %}</div>
+      {% if pages > 1 %}
+      <nav class="pager" aria-label="Pagination">
+        {% if page > 1 %}<a href="{{ url_with(page=page-1) }}">← Prev</a>{% endif %}
+        {% for n in range(1, pages + 1) %}
+          <a href="{{ url_with(page=n) }}" class="{{ 'active' if n == page }}">{{ n }}</a>
+        {% endfor %}
+        {% if page < pages %}<a href="{{ url_with(page=page+1) }}">Next →</a>{% endif %}
+      </nav>
+      {% endif %}
+    {% else %}
+      <div class="empty"><div class="empty-ico">🏚</div><h3>No properties match your filters</h3>
+        <p class="muted">Try widening the price range or removing a filter.</p>
+        <a class="btn btn-primary" href="{{ url_for('properties') }}">Clear filters</a></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

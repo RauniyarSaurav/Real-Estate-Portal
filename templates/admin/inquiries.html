@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% block title %}Inquiries{% endblock %}
+{% block admin %}
+<div class="section-head"><h1>Inquiries <span class="muted count">({{ items|length }})</span></h1></div>
+<div class="tabs">
+  <a href="{{ url_for('admin_inquiries') }}" class="{{ 'active' if not status }}">All</a>
+  <a href="{{ url_for('admin_inquiries', status='new') }}" class="{{ 'active' if status == 'new' }}">Unread</a>
+  <a href="{{ url_for('admin_inquiries', status='read') }}" class="{{ 'active' if status == 'read' }}">Read</a>
+</div>
+
+{% for i in items %}
+<div class="panel inquiry {{ 'unread' if i['status'] == 'new' }}">
+  <div class="inq-head">
+    <div><strong>{{ i['name'] }}</strong> · <a href="mailto:{{ i['email'] }}">{{ i['email'] }}</a> · {{ i['phone'] }}
+      <div class="muted small">For <a href="{{ url_for('property_detail', pid=i['property_id']) }}">{{ i['title'] }}</a> (owner: {{ i['owner_name'] }}) · {{ i['created_at'] }}</div></div>
+    {% if i['status'] == 'new' %}<span class="pill-new">New</span>{% endif %}
+  </div>
+  <p>{{ i['message'] }}</p>
+  <div class="actions">
+    {% if i['status'] == 'new' %}
+    <form method="post" action="{{ url_for('admin_inquiry_read', iid=i['id']) }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-ghost btn-xs">Mark as read</button></form>
+    {% endif %}
+    <form method="post" action="{{ url_for('admin_inquiry_delete', iid=i['id']) }}" class="inline" data-confirm="Delete this inquiry?">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-danger btn-xs">Delete</button></form>
+  </div>
+</div>
+{% else %}
+<div class="empty"><div class="empty-ico">✉️</div><h3>No inquiries here</h3></div>
+{% endfor %}
+{% endblock %}

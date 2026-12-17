@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+{% block title %}Manage properties{% endblock %}
+{% block admin %}
+<div class="section-head"><h1>Properties <span class="muted count">({{ items|length }})</span></h1>
+  <a class="btn btn-accent btn-sm" href="{{ url_for('admin_property_form') }}">+ Add property</a></div>
+
+<form class="toolbar" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search title, city, owner">
+  <select name="status"><option value="">All status</option>
+    <option value="active" {{ 'selected' if status == 'active' }}>Active</option>
+    <option value="closed" {{ 'selected' if status == 'closed' }}>Closed</option></select>
+  <button class="btn btn-primary btn-sm" type="submit">Filter</button>
+</form>
+
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th>Property</th><th>Type</th><th>Price</th><th>Owner</th><th>Status</th><th class="right">Actions</th></tr></thead>
+  <tbody>
+  {% for p in items %}
+    <tr>
+      <td class="prop-cell"><img src="{{ prop_img(p) }}" alt=""><div><a href="{{ url_for('property_detail', pid=p['id']) }}"><strong>{{ p['title'] }}</strong></a>
+        <div class="muted small">{{ p['city'] }}{% if p['locality'] %} · {{ p['locality'] }}{% endif %}</div></div></td>
+      <td><span class="cap">{{ p['property_type'] }}</span><div class="muted small">For {{ p['listing_type'] }}</div></td>
+      <td>{{ p['price']|inr }}{% if p['listing_type'] == 'rent' %}<small class="muted">/mo</small>{% endif %}</td>
+      <td>{{ p['owner_name'] }}<div class="muted small">{{ p['owner_phone'] }}</div></td>
+      <td><span class="status status-{{ p['status'] }}">{{ p['status'] }}</span>{% if p['featured'] %} <span class="status status-featured">★</span>{% endif %}</td>
+      <td class="right actions">
+        <form method="post" action="{{ url_for('admin_toggle_featured', pid=p['id']) }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-ghost btn-xs" title="Toggle featured">{{ 'Unfeature' if p['featured'] else 'Feature' }}</button></form>
+        <a class="btn btn-ghost btn-xs" href="{{ url_for('admin_property_form', pid=p['id']) }}">Edit</a>
+        <form method="post" action="{{ url_for('admin_property_delete', pid=p['id']) }}" class="inline" data-confirm="Delete this property permanently?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-danger btn-xs">Delete</button></form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="center muted">No properties found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

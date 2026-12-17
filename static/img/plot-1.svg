@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3d1"/><stop offset="1" stop-color="#fdf3e3"/></linearGradient></defs>
+<rect width="800" height="520" fill="url(#sky)"/>
+<circle cx="680" cy="90" r="42" fill="#f0c36a" opacity=".85"/>
+<ellipse cx="150" cy="95" rx="70" ry="20" fill="#fff" opacity=".7"/><ellipse cx="210" cy="82" rx="50" ry="16" fill="#fff" opacity=".7"/>
+<rect y="440" width="800" height="80" fill="#8fb573"/>
+<polygon points="0,440 800,440 800,520 0,520" fill="#8fb573"/><polygon points="60,520 740,520 640,440 160,440" fill="#fff" opacity=".18"/><rect x="120" y="360" width="10" height="80" fill="#8a6a45"/><rect x="200" y="360" width="10" height="80" fill="#8a6a45"/><rect x="280" y="360" width="10" height="80" fill="#8a6a45"/><rect x="360" y="360" width="10" height="80" fill="#8a6a45"/><rect x="440" y="360" width="10" height="80" fill="#8a6a45"/><rect x="520" y="360" width="10" height="80" fill="#8a6a45"/><rect x="600" y="360" width="10" height="80" fill="#8a6a45"/><rect x="680" y="360" width="10" height="80" fill="#8a6a45"/><rect x="760" y="360" width="10" height="80" fill="#8a6a45"/><rect x="110" y="385" width="610" height="8" fill="#8a6a45"/><rect x="395" y="250" width="10" height="190" fill="#6b4b2a"/><rect x="320" y="200" width="160" height="70" rx="6" fill="#f0c36a"/><text x="400" y="244" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#8a3b2e" text-anchor="middle">FOR SALE</text>
+</svg>

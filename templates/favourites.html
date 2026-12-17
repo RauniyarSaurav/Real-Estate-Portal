@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}My favourites{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section-head"><h1>My favourite properties</h1></div>
+  {% if items %}
+    <div class="grid" id="fav-grid">{% for p in items %}{% include "_card.html" %}{% endfor %}</div>
+    <div class="empty hidden" id="fav-empty"><div class="empty-ico">♡</div><h3>No favourites left</h3>
+      <a class="btn btn-primary" href="{{ url_for('properties') }}">Browse properties</a></div>
+  {% else %}
+    <div class="empty"><div class="empty-ico">♡</div><h3>You haven't saved any property yet</h3>
+      <p class="muted">Tap the heart on any listing to save it here.</p>
+      <a class="btn btn-primary" href="{{ url_for('properties') }}">Browse properties</a></div>
+  {% endif %}
+</div>
+{% endblock %}

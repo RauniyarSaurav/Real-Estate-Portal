@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ p['title'] }}{% endblock %}
+{% block content %}
+<div class="container">
+  <p class="crumbs"><a href="{{ url_for('index') }}">Home</a> / <a href="{{ url_for('properties') }}">Properties</a> / {{ p['title'] }}</p>
+
+  <div class="detail">
+    <div class="detail-main">
+      <div class="detail-img">
+        <img src="{{ prop_img(p) }}" alt="{{ p['title'] }}">
+        <span class="tag tag-{{ p['listing_type'] }}">For {{ p['listing_type']|capitalize }}</span>
+        {% if p['status'] != 'active' %}<div class="closed-banner">This listing is closed</div>{% endif %}
+      </div>
+
+      <div class="detail-head">
+        <div>
+          <h1>{{ p['title'] }}</h1>
+          <p class="loc">📍 {{ p['address'] or (p['locality'] ~ ', ' ~ p['city']) }}</p>
+        </div>
+        <div class="detail-price">
+          <div class="price big">{{ p['price']|inr }}{% if p['listing_type'] == 'rent' %}<small>/month</small>{% endif %}</div>
+          <button type="button" class="btn btn-ghost fav-btn {{ 'on' if p['id'] in fav_ids }}" data-fav="{{ p['id'] }}">
+            <span class="heart">♥</span> <span class="fav-label">{{ 'Saved' if p['id'] in fav_ids else 'Save' }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div><span>Type</span><strong class="cap">{{ p['property_type'] }}</strong></div>
+        <div><span>Bedrooms</span><strong>{{ p['bedrooms'] or '—' }}</strong></div>
+        <div><span>Bathrooms</span><strong>{{ p['bathrooms'] or '—' }}</strong></div>
+        <div><span>Area</span><strong>{{ '{:,}'.format(p['area_sqft']) }} sqft</strong></div>
+        <div><span>Furnishing</span><strong class="cap">{{ p['furnishing'] }}</strong></div>
+        <div><span>Listed on</span><strong>{{ p['created_at']|datefmt }}</strong></div>
+      </div>
+
+      <h2>About this property</h2>
+      <p class="desc">{{ p['description'] or 'No description provided.' }}</p>
+    </div>
+
+    <aside class="detail-side" id="contact">
+      <div class="owner-card">
+        <h3>Contact owner</h3>
+        <div class="owner-row">
+          <div class="avatar">{{ p['owner_name'][0] }}</div>
+          <div><strong>{{ p['owner_name'] }}</strong><br><span class="muted">Property owner</span></div>
+        </div>
+        <button type="button" class="btn btn-ghost block" data-reveal="{{ p['owner_phone'] }}">📞 Show phone number</button>
+        <hr>
+        {% if p['status'] == 'active' %}
+        <form method="post" action="{{ url_for('contact_owner', pid=p['id']) }}" class="stack">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label>Your name<input name="name" required minlength="2" value="{{ form.get('name') or (current_user['name'] if current_user) or '' }}"></label>
+          <label>Email<input type="email" name="email" required value="{{ form.get('email') or (current_user['email'] if current_user) or '' }}"></label>
+          <label>Phone<input name="phone" required inputmode="tel" value="{{ form.get('phone') or (current_user['phone'] if current_user and current_user['phone']) or '' }}"></label>
+          <label>Message
+            <textarea name="message" rows="4" required minlength="5">{{ form.get('message') or "Hi, I'm interested in this property. Please share more details." }}</textarea>
+          </label>
+          <button class="btn btn-accent block" type="submit">Send message</button>
+        </form>
+        {% else %}
+          <p class="muted">This listing is closed, so new messages are disabled.</p>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+
+  {% if similar %}
+  <section class="section">
+    <div class="section-head"><h2>Similar properties</h2></div>
+    <div class="grid">{% for p in similar %}{% include "_card.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
